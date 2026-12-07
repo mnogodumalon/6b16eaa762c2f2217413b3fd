@@ -1,0 +1,23 @@
+{
+  "pages": {
+    "en": {
+      "Abgegebene Stimmzettel": "Ballots cast",
+      "Antworten nach Stimmlage": "Responses by voice part",
+      "Es gibt Antworten, aber noch keine Ja-Stimmen.": "There are responses, but no yes votes yet.",
+      "Ja": "Yes",
+      "Ja-Stimmen": "Yes votes",
+      "Ja-Stimmen je Stück": "Yes votes per piece",
+      "Link zur Abstimmung": "Link to the poll",
+      "Nein": "No",
+      "Noch hat niemand abgestimmt — teile den Link mit dem Chor.": "No one has voted yet — share the link with the choir.",
+      "Noch keine Stücke — füge das erste hinzu.": "No pieces yet — add the first one.",
+      "Stimmlage": "Voice part",
+      "Stimmzettel": "Ballot",
+      "Stück": "Piece",
+      "Stück hinzufügen": "Add piece",
+      "Wenn nötig": "If needed",
+      "{0} liegen bei den Ja-Stimmen vorn.": "{0} are leading in yes votes."
+    }
+  },
+  "v": 1
+}

@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Kammerchor bekommt eine öffentliche Abstimmungsseite für das Repertoire der nächsten Saison. Alle Sängerinnen und Sänger öffnen denselben Link, tragen Vornamen, Nachnamen und Stimmlage ein und antworten für jedes Stück in der Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nicht wer. Alle Beschriftungen auf der Seite sind deutsch. Die Stückliste pflegt der Chor selbst; die Seite zeigt immer, was gerade in der Tabelle steht.",
+    "outside_users": [
+      {
+        "who": "Sängerinnen und Sänger",
+        "does": "geben Namen und Stimmlage an und antworten je Stück mit Ja, Nein oder Wenn nötig"
+      }
+    ],
+    "roles": [
+      "Chorleitung und Vorstand (pflegen Stückliste, werten Antworten aus)",
+      "Sängerinnen und Sänger (stimmen ab, ohne Login)"
+    ],
+    "main_tasks": [
+      "Stückliste pflegen",
+      "Abstimmung öffentlich bereitstellen",
+      "Antworten einsehen und auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Chorleitung und Vorstand (pflegen Stückliste, werten Antworten aus)",
+        "role": "datenverarbeitung",
+        "apps": [
+          "stueckliste",
+          "saengerinnen_und_saenger",
+          "antworten_zur_abstimmung"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "repertoire-abstimmung",
+      "purpose": "Alle Sängerinnen und Sänger öffnen denselben Link, tragen Vornamen, Nachnamen und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück (Titel, Komponist, Epoche, Schwierigkeit), wie viele mit Ja gestimmt haben, aber nie wer. Alle Beschriftungen sind auf Deutsch.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "stueckliste",
+          "columns": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "antworten_zur_abstimmung",
+          "columns": [
+            "stueck",
+            "antwort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "antwort",
+                "op": "eq",
+                "value": "ja"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "saengerinnen_und_saenger",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "stimmlage": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        },
+        {
+          "entity": "antworten_zur_abstimmung",
+          "fields": {
+            "stimmabgabe": "picked",
+            "stueck": "picked",
+            "antwort": "user"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": {
+        "voter": {
+          "entity": "saengerinnen_und_saenger",
+          "ref": "stimmabgabe",
+          "fields": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ],
+          "names": [
+            "vorname",
+            "nachname"
+          ],
+          "required": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ],
+          "deviceField": null,
+          "keyField": null
+        },
+        "option": {
+          "entity": "stueckliste",
+          "parentRef": null,
+          "start": null,
+          "end": null
+        },
+        "answer": {
+          "entity": "antworten_zur_abstimmung",
+          "optionRef": "stueck",
+          "parentRef": null,
+          "choice": "antwort",
+          "names": [],
+          "fields": [],
+          "deviceField": null,
+          "keyField": null,
+          "listed": true
+        },
+        "yes": "ja",
+        "maybe": "wenn_noetig",
+        "parent": null
+      },
+      "entry": null,
+      "brief": "# Public page `repertoire-abstimmung`\nAlle Sängerinnen und Sänger öffnen denselben Link, tragen Vornamen, Nachnamen und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück (Titel, Komponist, Epoche, Schwierigkeit), wie viele mit Ja gestimmt haben, aber nie wer. Alle Beschriftungen sind auf Deutsch.\n\n## Your hook — import it, never rebuild what it owns\n`import { useRepertoireAbstimmungPage } from '@/lib/journey/pages/RepertoireAbstimmung';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useRepertoireAbstimmungPage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- `saengerinnen_und_saenger` — `page.forms.saengerinnen_und_saenger`: `<Bound form={…} name=\"…\" />` for `vorname`, `nachname`, `stimmlage`\n- `antworten_zur_abstimmung` — `page.items.form` (several per send: `page.items.add()`, `page.items.entries`, `page.items.remove(id)`): `<Bound form={…} name=\"…\" />` for `antwort`\n  - `stueck`: a choice of `stueckliste` — `<ChoiceGroup {...page.pick('antworten_zur_abstimmung', 'stueck')!} />`\n- shows `stueckliste` (`page.lists.stueckliste.records`, columns `titel`, `komponist`, `epoche`, `schwierigkeit`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `antworten_zur_abstimmung` (`page.lists.antworten_zur_abstimmung.records`, columns `stueck`, `antwort`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Stückliste selbst pflegen (Titel, Komponist, Epoche, Schwierigkeit)",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Antworten und Sänger übersichtlich einsehen, Verteilung der Antworten",
+      "feature": "distribution_view"
+    },
+    {
+      "wish": "Alle Beschriftungen auf Deutsch",
+      "feature": "language_switch"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Anzahl Ja-Stimmen je Stück",
+      "Anzahl abgegebener Antworten und Sängerinnen und Sänger",
+      "Antworten nach Stimmlage"
+    ],
+    "hints": [
+      "Stückliste ist die Grundlage der öffentlichen Seite",
+      "Verteilung der Antworten je Stück über die Verteilungsansicht der Antworten"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

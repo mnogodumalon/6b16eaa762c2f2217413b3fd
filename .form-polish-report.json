@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Stückliste": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Sängerinnen und Sänger": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Pure master data of singers without any numeric or date fields, so no formulas or defaults apply."
+    },
+    "Antworten zur Abstimmung": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Zuordnung von Sänger, Stück und Antwort ohne numerische Felder, daher keine Formeln und keine sinnvollen Standardwerte."
+    }
+  }
+}
